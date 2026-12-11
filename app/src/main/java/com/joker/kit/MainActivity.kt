@@ -6,8 +6,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.joker.kit.core.designsystem.theme.AppTheme
-import com.joker.kit.core.navigation.AppNavHost
 import com.joker.kit.core.navigation.AppNavigator
+import com.joker.kit.feature.ledger.LedgerRoute
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -31,9 +31,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             // 应用主题包装
             AppTheme {
-                // 设置应用的导航宿主，并传入导航管理器和路由注册器
-                // 这样所有页面都可以通过导航管理器进行导航操作
-                AppNavHost(navigator = navigator)
+                // 直接顯示記帳主畫面
+                LedgerRoute()
             }
         }
 
